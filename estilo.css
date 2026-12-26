@@ -1,0 +1,104 @@
+/* Los números en rojo siguen la costumbre de las biblias impresas: la "rúbrica" */
+:root{--papel:#f5f6f4;--hoja:#fff;--tinta:#16201c;--suave:#55625c;--linea:#d3d9d4;--rubrica:#a5162d;--sobre:#fff;--marca:#f7dfe2;--hallado:#ffe48a;
+  --letra:1.2rem;--ar:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--ab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--iz:var(--safe-area-inset-left,env(safe-area-inset-left,0px));--de:var(--safe-area-inset-right,env(safe-area-inset-right,0px));color-scheme:light}
+:root[data-tema=oscuro]{--papel:#101413;--hoja:#1b211f;--tinta:#e8ece7;--suave:#a3afa8;--linea:#35403b;--rubrica:#ff8d82;--sobre:#1d0508;--marca:#46242a;--hallado:#6a5410;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template:minmax(0,1fr) auto auto/minmax(0,1fr);height:100dvh;background:var(--papel);color:var(--tinta);font:16px/1.45 system-ui,Roboto,sans-serif;-webkit-tap-highlight-color:transparent;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--rubrica);outline-offset:2px}
+main{overflow-y:auto;overscroll-behavior:contain;padding:0 calc(20px + var(--de)) 28px calc(20px + var(--iz));outline:none}
+main>*{max-width:680px;margin-left:auto;margin-right:auto}
+.carga{padding-top:40vh;text-align:center;color:var(--suave)}
+.arriba{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;padding:calc(var(--ar) + 8px) 0 8px;background:var(--papel)}
+.arriba h1{flex:1;margin:0;font-size:1.35rem}
+.elegir{flex:1;min-width:0;display:flex;align-items:center;gap:6px;min-height:48px;padding:0;border:0;background:none;font-size:1.35rem;font-weight:700;text-align:left}
+.elegir span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ic{width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:12px;background:none;flex:none}
+.ic:disabled{opacity:.3}
+.btn{min-height:48px;padding:8px 16px;border:1.5px solid var(--linea);border-radius:12px;background:var(--hoja);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.fuerte{background:var(--rubrica);border-color:var(--rubrica);color:var(--sobre)}
+.fila{display:flex;gap:10px;flex-wrap:wrap}.fila .btn{flex:1}
+
+/* lectura */
+.texto{font:var(--letra)/1.6 "Noto Serif",Georgia,serif}
+.tit{margin:14px 0 8px;font-style:italic;color:var(--suave);font-size:.92em}
+.v{margin:0;padding:5px 10px;margin:0 -10px;border-radius:8px;cursor:pointer}
+.v sup{font:700 .62em/1 system-ui,sans-serif;color:var(--rubrica);margin-right:.45em}
+.v.lee{background:var(--marca)}
+.v.guardado{text-decoration:underline;text-decoration-color:var(--rubrica);text-decoration-thickness:1.5px;text-underline-offset:.24em}
+.pasar{margin-top:24px!important}
+
+/* buscar */
+.campo{display:flex;align-items:center;gap:4px;border:1.5px solid var(--linea);border-radius:14px;background:var(--hoja);padding-left:14px}
+.campo:focus-within{border-color:var(--rubrica)}
+.campo input{flex:1;min-width:0;min-height:52px;border:0;background:none;outline:none;font-size:1.05rem}
+.filtros{display:flex;gap:8px;margin:12px auto!important;overflow-x:auto;padding:3px}
+.filtros button{min-height:44px;padding:6px 14px;border:1.5px solid var(--linea);border-radius:22px;background:none;white-space:nowrap;font-size:.95rem}
+.filtros button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:var(--papel)}
+.cuenta{color:var(--suave);margin:8px auto!important}
+.res{display:flex;gap:4px;border-top:1px solid var(--linea);padding:6px 0}
+.res>button:first-child{flex:1;min-width:0;border:0;background:none;text-align:left;padding:8px 0}
+.res b{display:block;color:var(--rubrica);font-size:.95rem;margin-bottom:2px}
+.res span{font:1.05rem/1.5 "Noto Serif",Georgia,serif}
+mark{background:var(--hallado);color:inherit;border-radius:3px}
+.directo{background:var(--hoja);border:1.5px solid var(--linea);border-radius:14px;padding:16px;margin-top:14px!important}
+.directo b{color:var(--rubrica);font-size:1.1rem}
+.directo p{font:1.15rem/1.55 "Noto Serif",Georgia,serif;margin:6px 0 14px}
+.pistas{margin-top:18px!important;color:var(--suave)}
+.pistas button{display:block;width:100%;min-height:48px;padding:8px 0;border:0;border-top:1px solid var(--linea);background:none;text-align:left;color:var(--tinta)}
+
+/* elegir libro */
+dialog{width:min(94vw,560px);max-height:86dvh;padding:0;border:1.5px solid var(--linea);border-radius:18px;background:var(--papel);color:var(--tinta);overflow:hidden}
+dialog::backdrop{background:#0009}
+.caja{max-height:86dvh;overflow-y:auto;padding:18px}
+.caja h2{margin:0 0 12px;font-size:1.2rem}
+.caja h3{margin:18px 0 8px;font-size:.95rem;color:var(--suave)}
+.libros{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:6px}
+.libros button{min-height:46px;padding:6px 10px;border:0;border-radius:10px;background:var(--hoja);text-align:left}
+.libros button[aria-current=true],.caps button[aria-current=true]{background:var(--tinta);color:var(--papel)}
+.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.caps button{min-height:50px;border:0;border-radius:10px;background:var(--hoja);font-variant-numeric:tabular-nums}
+.caphead{display:flex;align-items:center;gap:4px;margin:-6px 0 10px -10px}.caphead h2{margin:0}
+.opc{display:flex;flex-direction:column;gap:8px}
+.opc .btn{justify-content:flex-start}
+.cita{font:1.1rem/1.5 "Noto Serif",Georgia,serif;margin:0 0 14px;max-height:30dvh;overflow:auto}
+
+/* ajustes */
+.aj{border-top:1px solid var(--linea);padding:14px 0}
+.aj label,.aj .rot{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:4px}
+.aj small,.aj p{color:var(--suave);font-weight:400;font-size:.92rem;margin:4px 0}
+.aj input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--rubrica)}
+.aj select{width:100%;min-height:50px;padding:8px 12px;border:1.5px solid var(--linea);border-radius:12px;background:var(--hoja)}
+.aj .sw{align-items:center;min-height:48px;margin:0;cursor:pointer}
+.aj .sw input{width:24px;height:24px;accent-color:var(--rubrica);flex:none}
+.aviso{border:1.5px solid var(--rubrica);border-radius:14px;padding:14px;margin-bottom:16px!important}
+.aviso p{margin:0 0 12px}
+
+/* narrador */
+#repro{display:flex;align-items:center;gap:2px;padding:6px calc(8px + var(--de)) 6px calc(20px + var(--iz));background:var(--hoja);border-top:1px solid var(--linea)}
+.rtxt{flex:1;min-width:0;min-height:52px;border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;justify-content:center}
+.rtxt b,.rtxt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rtxt span{color:var(--suave);font-size:.88rem}
+.play{width:56px;height:56px;border-radius:50%;background:var(--rubrica);color:var(--sobre)}
+#nav{display:flex;background:var(--hoja);border-top:1px solid var(--linea);padding:4px var(--de) calc(4px + var(--ab)) var(--iz)}
+#nav button{flex:1;min-height:54px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.8rem;color:var(--suave);border-radius:12px}
+#nav button[aria-current=page]{color:var(--rubrica);font-weight:700}
+#toast{position:fixed;left:50%;top:calc(var(--ar) + 64px);transform:translateX(-50%);width:max-content;max-width:88vw;padding:10px 16px;border-radius:12px;background:var(--tinta);color:var(--papel);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+@media (min-width:900px),(max-height:480px) and (min-width:640px){
+  body{grid-template:minmax(0,1fr) auto/auto minmax(0,1fr)}
+  #nav{grid-row:1/3;grid-column:1;flex-direction:column;justify-content:center;gap:6px;width:calc(104px + var(--iz));border-top:0;border-right:1px solid var(--linea);padding:var(--ar) 0 var(--ab) var(--iz)}
+  #nav button{flex:none;min-height:66px}
+  main{grid-column:2;grid-row:1}
+  #repro{grid-column:2;grid-row:2;justify-content:center;padding-bottom:calc(6px + var(--ab))}
+  .rtxt{max-width:470px}
+}
+@media (max-height:480px){#nav button{min-height:52px}}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+.arriba .campo{min-width:0}
+.campo input::-webkit-search-cancel-button{display:none}
+.der svg{transform:scaleX(-1)}

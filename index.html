@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Biblia narrada</title>
+<meta name="theme-color" content="#f5f6f4">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="vista" tabindex="-1"><p class="carga">Abriendo la Biblia…</p></main>
+<section id="repro" aria-label="Narrador" hidden>
+  <button id="rTxt" class="rtxt"><b></b><span></span></button>
+  <button id="rAnt" class="ic" aria-label="Versículo anterior"></button>
+  <button id="rPlay" class="ic play" aria-label="Escuchar"></button>
+  <button id="rSig" class="ic" aria-label="Versículo siguiente"></button>
+</section>
+<nav id="nav" aria-label="Secciones"></nav>
+<dialog id="hoja"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="citas.js"></script>
+<script src="voz.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
